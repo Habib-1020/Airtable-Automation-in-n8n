@@ -1,0 +1,164 @@
+{
+  "name": "AirTable new",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Name",
+        "formDescription": "this is a user form and input data to save in airtable.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Location",
+              "placeholder": "Share your location",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Description about yourself"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "952d5898-0963-4c42-937b-4c4ae95cafc4",
+      "name": "User input",
+      "webhookId": "5ba45f50-9b76-4acf-9738-5f6e76207189"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app2h8hyamire4AK8",
+          "mode": "list",
+          "cachedResultName": "Autonation",
+          "cachedResultUrl": "https://airtable.com/app2h8hyamire4AK8"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4XABtJDsVUtmAL",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app2h8hyamire4AK8/tbl4XABtJDsVUtmAL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Location": "={{ $json.Location }}",
+            "Description": "={{ $json['Description about yourself'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "9f9d7fe0-5e2a-41ef-8b90-fdbbd2fb1399",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "mrr0ScoNpwfMpnQG",
+          "name": "Airtable Personal Access Token account 758"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "User input": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "availableInMCP": false
+  },
+  "versionId": "e11f5442-7c5e-4cfb-b24d-83391d0e3c12",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "id": "c54RKdUz0712qqHf",
+  "tags": []
+}
